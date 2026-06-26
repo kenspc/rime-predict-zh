@@ -135,7 +135,7 @@ If you redistribute or build upon this work, please keep this attribution.
 
 Released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)), following the license of the upstream rime-ice frequency data this work is derived from.
 
-The upstream association lists from chinesecj.com retain their original terms; please verify those terms before redistributing the contents of `raw/`.
+The upstream association word lists come from the **Cangjie Platform 2022** (chinesecj.com), whose authors state on their official forum that the platform and its code tables are "completely free and open, welcoming everyone to help promote Cangjie" ([source](https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195320)). This project redistributes the `raw/` lists in that spirit, with attribution. The underlying Cangjie input method is patent-free — released by Chu Bong-Foo (朱邦復) for free use and modification. The sibling project [Jackchows/Cangjie5](https://github.com/Jackchows/Cangjie5), likewise derived from the Cangjie Platform tables, follows the same approach.
 
 ---
 

@@ -132,7 +132,7 @@ chinesecj.com 联想词库 (GBK/GB18030)
 
 依 **GNU General Public License v3.0** 发布（见 [LICENSE](LICENSE)），沿用本作品所衍生之上游 rime-ice 词频数据的授权条款。
 
-chinesecj.com 上游联想词库保留其原始条款；再分发 `raw/` 内容前请先确认该条款。
+上游联想词库来自 **倉頡平台 2022**（chinesecj.com）。其作者在官方论坛声明，平台及碼表「完全免費、公開，歡迎大家齊來推廣倉頡」（[出处](https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195320)）。本项目据此精神再分发 `raw/` 词库并注明来源。底层倉頡輸入法本身无专利限制——朱邦復先生已放弃专利、允许自由使用与修改。同类项目 [Jackchows/Cangjie5](https://github.com/Jackchows/Cangjie5)（同样衍生自倉頡平台碼表）采用相同做法。
 
 ---
 

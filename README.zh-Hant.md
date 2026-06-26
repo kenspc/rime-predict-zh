@@ -132,7 +132,7 @@ chinesecj.com 聯想詞庫 (GBK/GB18030)
 
 依 **GNU General Public License v3.0** 發布（見 [LICENSE](LICENSE)），沿用本作品所衍生之上游 rime-ice 詞頻資料的授權條款。
 
-chinesecj.com 上游聯想詞庫保留其原始條款；再分發 `raw/` 內容前請先確認該條款。
+上游聯想詞庫來自 **倉頡平台 2022**（chinesecj.com）。其作者在官方論壇聲明，平台及碼表「完全免費、公開，歡迎大家齊來推廣倉頡」（[出處](https://www.chinesecj.com/forum/forum.php?mod=viewthread&tid=195320)）。本項目據此精神再分發 `raw/` 詞庫並註明來源。底層倉頡輸入法本身無專利限制——朱邦復先生已放棄專利、允許自由使用與修改。同類項目 [Jackchows/Cangjie5](https://github.com/Jackchows/Cangjie5)（同樣衍生自倉頡平台碼表）採用相同做法。
 
 ---
 
