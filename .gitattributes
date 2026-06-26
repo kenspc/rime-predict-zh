@@ -1,0 +1,17 @@
+# Normalize line endings: store text as LF in the repo, regardless of OS.
+* text=auto eol=lf
+
+# Binary dictionaries — never treat as text, never diff, never touch EOL.
+*.db binary
+
+# Source / data files are text with LF.
+*.tsv text eol=lf
+*.txt text eol=lf
+*.md  text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+
+# Upstream word lists (raw/*.txt) are GBK/GB18030-encoded text.
+# Keep them byte-exact: do not let Git re-encode or change EOL.
+raw/jtlx.txt -text
+raw/ftlx.txt -text
