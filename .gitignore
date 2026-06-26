@@ -1,0 +1,11 @@
+# Active dictionary that RIME actually loads — this is just a copy of one of the
+# dist/ versions. Users create it themselves; do not commit.
+predict.db
+predict.tsv
+
+# OS / editor cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
