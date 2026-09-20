@@ -1,23 +1,37 @@
 # Example RIME patch to enable next-word prediction with rime-predict-zh.
 #
-# Save this as  <your_schema>.custom.yaml  in your RIME user directory
-# (Windows: %APPDATA%\Rime\). The filename here uses cangjie5_sc as an example,
-# but ANY Chinese schema works — rename to luna_pinyin.custom.yaml, etc.
+# 1. Copy one of the dist/*.db files into your RIME user directory:
 #
-# Steps:
-#   1. Copy one of the dist/*.db files into %APPDATA%\Rime\
-#      (rename it to predict.db, or set `db:` below to its real name).
-#   2. Save this file as <your_schema>.custom.yaml.
-#   3. Redeploy from the tray menu.
+#      Weasel      (Windows)  %APPDATA%\Rime\
+#      Squirrel    (macOS)    ~/Library/Rime/
+#      fcitx5-rime (Linux)    ~/.local/share/fcitx5/rime/
+#      ibus-rime   (Linux)    ~/.config/ibus/rime/
+#
+#    (~/.config/fcitx/rime/ belongs to Fcitx 4; Fcitx 5 does not read it.)
+#    Rename the file to predict.db, or set `db:` below to its real name.
+#
+# 2. Save this file in that same directory as  <schema_id>.custom.yaml .
+#    schema_id comes from your schema's .schema.yaml (the `schema/schema_id` key);
+#    it is not necessarily the filename, nor the name shown in the menu. Find it with:
+#
+#      grep -H schema_id *.schema.yaml
+#
+#    For example, the Cangjie 3 schema from cangjie-system/rime-cangjie-integrated
+#    declares `schema_id: cangjie`, so the file must be named cangjie.custom.yaml —
+#    not cangjie3.custom.yaml. The filename used below as an example is
+#    cangjie5_sc.custom.yaml, but ANY Chinese schema works.
+#
+#    If a file with that name already exists, MERGE the entries below into its
+#    existing `patch:` block. There must be only one `patch:` line in the file.
+#
+# 3. Redeploy from the tray menu. On Linux, restart the input method instead:
+#      fcitx5-remote -r
+#
+# Linux users: this needs the librime-predict plugin, which Debian and Ubuntu do not
+# package. See the "Using on Linux" section of the README first.
 
 patch:
-  # Keep prediction from fighting with the schema's own sentence/completion logic.
-  translator/enable_sentence: false
-  translator/enable_encoder: false
-  translator/enable_completion: false
-  translator/enable_user_dict: false
-
-  # Insert the predictor at the front of the processing / translation chain.
+  # --- Required: insert the predictor into the engine --------------------------
   "engine/processors/@before 0": predictor
   "engine/translators/@before 0": predict_translator
 
@@ -33,3 +47,22 @@ patch:
     #   predict-merged.db   (Simplified + Traditional, recommended for daily use)
     db: predict.db
     max_candidates: 6
+
+  # --- Optional: preferences for shape-based schemas (Cangjie, Wubi, …) --------
+  #
+  # None of these have anything to do with prediction — they change how the
+  # schema's own translator behaves. DELETE this whole block if you use Pinyin,
+  # Zhuyin or any other phonetic schema: enable_sentence: false would disable
+  # sentence input there.
+  #
+  # 逐鍵提示 / code completion — while you are still typing a code, also show
+  # candidates whose codes merely START with what you have typed (in Cangjie,
+  # typing 人 already hints at what 人月, 人金 … would produce). This is a
+  # table_translator feature, on by default, and is NOT the same thing as the
+  # next-word prediction this file enables. Set it to false if you would rather
+  # see only exact matches for the code you typed.
+  translator/enable_completion: true
+
+  translator/enable_sentence: false     # no 連打 sentence composition
+  translator/enable_encoder: false      # do not auto-encode new phrases
+  translator/enable_user_dict: false    # no user dictionary / frequency learning
